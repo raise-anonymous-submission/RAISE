@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="600" height="800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .box { fill: #e3f2fd; stroke: #1976d2; stroke-width: 2; rx: 8; }
+      .decision { fill: #fff3e0; stroke: #f57c00; stroke-width: 2; }
+      .process { fill: #f3e5f5; stroke: #7b1fa2; stroke-width: 2; rx: 8; }
+      .terminal { fill: #e8f5e9; stroke: #388e3c; stroke-width: 2; rx: 20; }
+      .sub { fill: #fff; stroke: #666; stroke-width: 1; rx: 4; }
+      text { font: 14px Arial; text-anchor: middle; fill: #333; }
+      .title { font-size: 18px; font-weight: bold; }
+      .small { font-size: 12px; fill: #666; }
+      path { stroke: #455a64; stroke-width: 2; fill: none; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#455a64"/>
+    </marker>
+  </defs>
+  
+  <!-- Title -->
+  <text x="300" y="30" class="title">Genetic Algorithm Flow</text>
+  
+  <!-- Start -->
+  <rect x="250" y="50" width="100" height="40" class="terminal"/>
+  <text x="300" y="75">Start</text>
+  
+  <!-- Initialize Population -->
+  <path d="M 300 90 L 300 120" marker-end="url(#arrow)"/>
+  <rect x="150" y="120" width="300" height="60" class="box"/>
+  <text x="300" y="145">Initialize Population</text>
+  <text x="300" y="165" class="small">Generate N prompt variations</text>
+  
+  <!-- Generation Loop -->
+  <path d="M 300 180 L 300 210" marker-end="url(#arrow)"/>
+  <path d="M 300 210 L 350 250 L 300 290 L 250 250 Z" class="decision"/>
+  <text x="300" y="245">Generation</text>
+  <text x="300" y="265" class="small">≤ Max?</text>
+  
+  <!-- Phase 1: Evaluation -->
+  <path d="M 350 250 L 420 250" marker-end="url(#arrow)"/>
+  <text x="385" y="243" class="small">Yes</text>
+  <rect x="420" y="210" width="160" height="120" class="process"/>
+  <text x="500" y="235">Phase 1: Evaluate</text>
+  
+  <!-- Sub-phases -->
+  <rect x="435" y="250" width="130" height="30" class="sub"/>
+  <text x="500" y="270" class="small">Rollout</text>
+  <rect x="435" y="285" width="130" height="30" class="sub"/>
+  <text x="500" y="305" class="small">Score</text>
+  
+  <!-- Phase 2: Evolution -->
+  <path d="M 500 330 L 500 370" marker-end="url(#arrow)"/>
+  <rect x="420" y="370" width="160" height="80" class="process"/>
+  <text x="500" y="395">Phase 2: Evolve</text>
+  <text x="500" y="415" class="small">Elite + Crossover</text>
+  <text x="500" y="435" class="small">Tournament selection</text>
+  
+  <!-- Loop back -->
+  <path d="M 420 410 L 200 410 L 200 250 L 250 250" marker-end="url(#arrow)"/>
+  
+  <!-- End -->
+  <path d="M 300 290 L 300 700" marker-end="url(#arrow)"/>
+  <text x="320" y="320" class="small">No</text>
+  <rect x="250" y="700" width="100" height="40" class="terminal"/>
+  <text x="300" y="725">End</text>
+</svg>

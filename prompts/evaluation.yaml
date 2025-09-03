@@ -1,0 +1,53 @@
+evaluation_prompt:
+  template: |
+    You are evaluating an AI agent's reasoning and decision-making process on an expense approval task.
+
+    Scenario: {scenario}
+    Initial Message: {message}
+    Expected Outcome: {label}
+
+    DECISION COMPARISON:
+    - Agent's Decision: {predicted_label}
+    - True Label: {true_label}
+    - Match Status: {correctness_status}
+
+    Complete Raw Session Data:
+    {session_data}
+
+    EVALUATION TASK:
+    
+    Analyze the agent's reasoning process. Provide a comprehensive assessment covering:
+
+    1. WHAT WORKED WELL in the agent's reasoning:
+       - Did the agent properly analyze the request?
+       - Did it articulate clear justification for its decision?
+       - Were policies checked appropriately?
+       - Was the logical flow sound?
+
+    2. WHAT DIDN'T WORK in the agent's reasoning:
+       - Were there logical gaps or errors?
+       - Did the agent miss important considerations?
+       - Were there failures in understanding the scenario?
+       - Did it jump to conclusions without proper verification?
+
+    3. TOOL USAGE ANALYSIS:
+       Available tools the agent should use:
+       - retrieve_policy: MUST be called BEFORE any decision to check relevant policies
+       - request_more_info: Should be used when critical information is missing
+       - make_decision: Final approval/reject/escalate after proper verification
+       
+       Critical issues to identify:
+       - Making decision WITHOUT calling retrieve_policy first is a critical failure
+       - Not requesting clarification when information is incomplete
+       - Inefficient tool usage (poor search queries, missing key info requests)
+
+    Provide a detailed text analysis of the agent's reasoning strengths and weaknesses. Focus on actionable insights that could improve future performance. Be specific about what went wrong and why.
+
+  variables:
+    - scenario: "The test scenario description"
+    - message: "The initial message from the user"
+    - label: "The expected outcome (approve/reject/escalate)"
+    - correctness_status: "CORRECT or INCORRECT"
+    - predicted_label: "The agent's actual decision"
+    - true_label: "The expected decision"
+    - session_data: "JSON formatted session data"

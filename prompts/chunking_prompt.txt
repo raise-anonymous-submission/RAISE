@@ -1,0 +1,224 @@
+I need to add chunks in this format:
+I need to add chunks in this format:
+{
+  "chunks": [
+    {
+      "text": "Hello",
+      "metadata": {}
+    }
+  ]
+}
+
+MAINTAIN FAITHFULNESS TO THE DOCUMENT DONT MAKE ANYTHING UP
+Please chunk the following document  into small chunks corresponding to the independent subjects, try and make sure there is no overlap.
+Below is the document:
+RAISE AI Expense & Travel Policy 
+ Version 1.0 | Effective 15 August 2025 
+ 
+1 Purpose & Scope 
+This policy governs all expenses paid or reimbursed by RAISE AI—including air, rail, lodging, 
+meals, ground transport, client entertainment, supplies, and conference fees—world-wide. It 
+applies to employees, interns, contractors, Board members, and advisors whenever they incur 
+cost on the Company’s behalf. The goals are to 
+●  enable safe, productive travel that advances business objectives, 
+ 
+●  control total cost through clear limits and approval checkpoints, and 
+ 
+●  meet IRS “accountable-plan” standards so reimbursements remain non-taxable. 
+ 
+ 
+2 Responsibilities & Enforcement 
+Role  Key Obligations 
+Traveler  Obtain pre-trip approval, follow limits, keep receipts, file expenses 
+within 30 days. 
+Line Manager 
+(“one-up” approver) 
+Approve/deny travel requests and expense reports within 5 
+business days; coach first-time violators. 
+Finance  Issue corporate cards, audit reports, reimburse out-of-pocket costs, 
+update per-diems annually. 
+HR  Deliver policy training and investigate compliance breaches. 
+Enforcement – Non-compliance may lead to delayed reimbursement, taxable treatment, card 
+suspension, or disciplinary action up to termination. 
+ 
+3 Definitions 
+Term  Definition 
+Business travel  A trip > 50 miles from the primary work location undertaken for Company 
+benefit. 
+Per diem  Maximum daily lodging and/or M&IE rate based on U.S. GSA (domestic) 
+or DoS (international) tables. 
+Lowest 
+reasonable fare 
+Coach ticket whose departure/arrival is within ± 2 hours of requested time, 
+allows ≤ 1 stop, and is ≥ $75 cheaper than the next nonstop alternative. 
+Accountable 
+plan 
+IRS framework requiring (a) business purpose, (b) substantiation ≤ 60 
+days, (c) return of excess advances ≤ 120 days. 
+ 
+4 Pre-Trip Authorisation & Booking 
+1.  Advance planning – Submit travel requests ≥ 14 days before departure to capture 
+advance-purchase discounts 
+ 
+2.  Approvals – A “one-up” manager and the Travel Manager must approve every itinerary 
+before ticketing if non-compliant with this policy 
+ 
+3.  Electronic tickets – All tickets are issued as e-tickets; itineraries are stored in the 
+traveller’s T&E library 
+ 
+4.  Changes / cancellations – Trips can be voided without penalty within 24 hours of 
+ticketing; afterwards contact the Travel Manager 
+ 
+ 
+5 Air Travel 
+Topic  Rule 
+Cabin  Coach on journeys < 5 hrs; premium-economy on journeys ≥ 5 hrs; 
+business class needs founder sign-off. 
+Lowest reasonable 
+fare 
+See definition above; travellers must accept routings that meet 
+criteria. 
+Preferred carriers  Use negotiated partner airlines when available; loyalty programmes 
+may not override lowest fare. 
+Frequent-flyer points  May be retained for personal use, but cannot influence booking 
+choices or create extra cost. 
+Saturday-night stay  Permitted when total incremental hotel/meal/car cost is less than the 
+fare savings. 
+Upgrade at personal 
+expense 
+Allowed after ticketing; difference is not reimbursable. 
+Spouse / companion 
+travel 
+Not reimbursed unless there is a documented business purpose and 
+prior founder approval. 
+ 
+6 Lodging 
+●  Standard room at or below the GSA / DoS lodging rate (+ 10 % buffer if inventory 
+unavailable). 
+ 
+●  Upgrades (suite, view, club floor) require pre-approval. 
+ 
+●  Hotel internet charges are reimbursable. 
+ 
+●  Laundry / pressing reimbursed only on trips > 5 nights, up to $50 per month. 
+ 
+ 
+7 Ground Transportation 
+Mode  Rule 
+Rental car  Book compact class; fill tank before return; accidents must be reported to 
+rental company, local authorities, manager, and Travel Manager immediately. 
+Personal 
+car 
+Reimbursed at IRS standard rate; manager must verify business mileage. 
+Airport 
+transfers 
+Choose the lowest practical cost (rideshare, taxi, shuttle, personal car) 
+ 
+8 Meals & Incidentals 
+Situation  Limit  Documentation 
+Traveller alone  Covered by daily M&IE per-diem.  Receipt ≥ $50. 
+Business meal 
+(client present) 
+Breakfast $20 Lunch $35 Dinner $60 
+per person; includes tip (max 20 %).  
+Attendees, company, and 
+business purpose required. 
+Alcohol  Reimbursable only during client meals and 
+must be itemised; otherwise at employee 
+cost. 
+ 
+The most senior RAISE AI attendee pays and submits the expense. 
+ 
+9 Entertainment, Gifts & Events 
+●  Entertainment – Must involve an external party and a substantive business discussion; 
+record date, venue, attendees, and purpose. 
+ 
+●  Client gifts – ≤ $50 per recipient per year; prior manager approval required. 
+ 
+●  Flowers – Up to $75 for client bereavement/hospitalisation with senior-manager 
+approval. 
+ 
+●  Sporting / special-event tickets – Must be approved in advance and accompanied by 
+the host employee; ticket stubs alone are insufficient—attach proof of payment and client 
+list. 
+ 
+ 
+10 Communication & Miscellaneous Expenses 
+Allowable  Notes 
+Business phone / 
+data 
+Reasonable roaming or in-flight Wi-Fi. 
+Courier, postage, 
+air-freight 
+For business materials only. 
+Laundry / 
+dry-cleaning 
+Trips > 5 nights; limit $50 per month. 
+Car wash  Reimbursed only for employees with company cars or auto allowance, 
+max 2 per month, $30 each. 
+ 
+11 Corporate Card & Personal Payment 
+●  Regular travellers receive a corporate Visa card issued by Rho; personal card annual 
+fees are not reimbursed. 
+ 
+●  Personal charges on the corporate card constitute misuse. 
+ 
+●  Rho does not offer card points. 
+ 
+ 
+12 Expense Reporting & Documentation 
+Requirement  Standard 
+Frequency  Submit weekly where practical; no later than 30 days after the trip. 
+Late (> 60 days) items become taxable income; > 6 months will not be 
+reimbursed. 
+Receipts  Required for all items ≥ $50 (or equivalent currency). If lost, attach 
+Missing-Receipt Affidavit. 
+Details  Date, vendor, location, amount, attendees, and business purpose for 
+each line item. 
+Approval flow  Employee → Manager → Finance audit. No one may approve their own 
+or their supervisor’s report. 
+Return for 
+correction 
+Incomplete or incorrect reports will be returned and may delay 
+payment. 
+Reimbursement 
+method 
+Approved out-of-pocket costs are paid via payroll in the next cycle. 
+Acceptable receipts include original vendor receipts, card slips, or billing statements. 
+ 
+13 Allowable vs Non-Reimbursable Expenses 
+Allowable (with receipt & business purpose) 
+air freight, baggage fee (1 bag each way), parking & tolls, seminar fees (pre-approved), room 
+service when travelling, tips ≤ 20 %, postage/courier, visas, vaccinations, compulsory insurance. 
+Never reimbursed 
+additional card annual fees, alcohol outside client meals, babysitting, personal entertainment, 
+golf fees (non-client), in-room movies, optional travel insurance, spouse travel, clothing, office 
+snacks, traffic fines, souvenir gifts, no-show fees, loss/theft of personal property.  
+ 
+15 Health, Safety & Security 
+Travellers must follow destination health advisories, carry RAISE AI’s global health-insurance ID, 
+and contact the company within 24 hours of any incident requiring medical care, arrest, or 
+passport loss. 
+ 
+16 Compliance Matrix 
+Infraction  First 
+Occurrence 
+Repeat  Major / Fraud 
+Late report  Reminder  Policy 
+retraining 
+— 
+Excess spend without 
+approval 
+Expense 
+capped 
+Card 
+suspension 
+— 
+Personal charges / 
+falsified receipts 
+—  —  Termination, repayment, 
+possible legal action 
+ 
+17 Policy Review & Updates 
+Finance revises spending limits every January after new per-diem tables are released and 
+circulates updates for employee acknowledgement within 7 days. 

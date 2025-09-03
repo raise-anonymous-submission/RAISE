@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+
+# Database files
+*.db
+*.db-shm
+*.db-wal
+/tmp/simulator_conversation.db*
+conversation.db*
+
+# Experiment outputs
+experiments/
+.scratch/
+.scratch_archive/
+debug_session_*.json
+
+# Environment and secrets
+.env
+*.env.local
+token.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Docker
+docker-compose.override.yml

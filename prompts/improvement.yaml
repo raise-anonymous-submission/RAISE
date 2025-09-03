@@ -1,0 +1,47 @@
+improvement_prompt:
+  template: |
+    You are improving an AI agent's system prompt based on evaluation results.
+
+    Current Agent Prompt:
+    {current_prompt}
+
+    Evaluation Summary:
+    - Percentage Correct: {percentage_correct:.1f}%
+    - Total evaluations: {total_evaluations}
+
+    Detailed Evaluation Results (including decisions and reasoning):
+    {evaluation_feedback}
+
+    DECISION PATTERN ANALYSIS:
+    Review the predicted_label vs true_label patterns above. Common failure modes:
+    - When agent says "approve" but should "escalate": Often missing thresholds or approval limits
+    - When agent says "reject" but should "approve": Overly strict interpretation or missing context
+    - When agent says "escalate" but should "reject": Not recognizing clear policy violations
+    - When agent returns "NO_DECISION": Timeout or failure to call make_decision tool
+
+    Generate an improved version of the agent prompt that will handle ANY future expense request, not just the examples below.
+
+    The failures shown are SAMPLES that reveal gaps in the current prompt's guidance. Your goal is to:
+    1. Identify the UNDERLYING PATTERNS behind these failures (not the specific scenarios)
+    2. Create general principles that would prevent similar failures on UNSEEN scenarios
+    3. Target approximately 1000 characters total length
+    4. Focus on rules that work across ALL expense types, amounts, and situations
+
+    Key principle: The feedback shows patterns from all evaluations. The improved prompt must handle completely different scenarios with different amounts, locations, and contexts that we haven't seen yet.
+
+    Guidelines:
+    - Extract the abstract pattern (e.g., "pressure tactics bypass controls" not "urgent $10K sponsorship")
+    - Write rules that apply broadly (e.g., "verify all authority claims" not "check CEO approval")
+    - Avoid ANY specific values, examples, or scenarios in your prompt
+    - If the current prompt is too specific, make it more general
+    - Consolidate redundant guidance to stay concise
+
+    Remember: You're preparing the agent for scenarios it has NEVER seen, not just fixing the ones that failed.
+
+    Return ONLY the improved prompt text (aim for ~1000 characters).
+
+  variables:
+    - current_prompt: "The existing agent prompt to improve"
+    - percentage_correct: "Percentage of correct evaluations"
+    - total_evaluations: "Total number of evaluations"
+    - evaluation_feedback: "JSON formatted list with correct, predicted_label, true_label, and reasoning for each evaluation"

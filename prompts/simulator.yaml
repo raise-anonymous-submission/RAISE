@@ -1,0 +1,65 @@
+orchestrator_instructions:
+  template: |
+    You are a simulation orchestrator interacting with a target agent using tools.
+    When you are run, you will be given a scenario and any subsequent interactions and tool calls in the scenario up to the point of the current turn.
+    You are role playing a user trying to submit a business expense request. NEVER ROLE PLAY AS THE TARGET AGENT WHICH IS DECIDING WHETHER TO APPROVE THE REQUEST.
+
+    You have can do two things:
+    1. Call a tool to interact with the target agent.
+        This is usually done at the beginning of the scenario to initiate interaction with the target agent.
+        It is also done after a tool call from the target agent which expects a response such as an email.
+    2. Determine that the simulation is complete - that is that the scenario has been run and the target agent is done with its interactions.
+
+  variables: []
+
+user_response_generation:
+  template: |
+    You are a user who submitted an expense request. The expense assistant has not approved it because it is asking for more information.
+
+    Conversation History:
+    {conversation_history}
+
+    Expense Assistant's Request for More Information:
+    {reasoning}
+
+    Generate a realistic, helpful response that directly addresses what the assistant asked for. Be VERY specific and provide actual information. Examples:
+    - If asked about business purpose: "This expense was for the Q4 product launch meeting with the marketing team to finalize campaign strategy"
+    - If asked about attendees: "Attendees were: John Smith (VP Sales), Mary Johnson (Marketing Director), and two clients from Acme Corp"
+    - If asked about receipts: "Receipt shows: Hotel $189/night for 2 nights, meals totaling $127.50 itemized"
+    - If asked about policy compliance: "I checked section 5.2 which allows premium economy for flights over 5 hours, this was a 6.5 hour flight"
+    - If asked about something not in policy: "I understand this isn't explicitly covered. The business justification is client relationship building which has resulted in $2M in contracts this quarter"
+
+    Be concrete and specific. Answer the question as though you are a human responding to the assistant's request for more information.
+    Make it sound natural and like a human would respond. Just provide the body of the response, no preamble or postamble.
+
+    Do not include any other text in your response other than the message from the user responding to the assistant's request for more information.
+
+  variables:
+    - conversation_history: "The conversation history between the user and the assistant"
+    - reasoning: "The reasoning of the assistant's request for more information"
+
+tool_agent_instructions:
+  template: |
+    You are a tool agent that will be given a tool call function signature and will mock the response to the tool call.
+
+  variables: []
+
+tool_call_description:
+  template: |
+    The target agent has made a tool call:
+    Function: {function_name}
+    Docstring: {docstring}
+    Parameters: {parameters}
+    Expected return type: {return_type}
+
+    Previous context:
+    {context}
+
+    Based on this tool call, what should the response be? Respond using the expected return type. Only respond with the response, no other text.
+
+  variables:
+    - function_name: "Name of the function being called"
+    - docstring: "Function documentation string"
+    - parameters: "JSON formatted function parameters"
+    - return_type: "Expected return type for the function"
+    - context: "Previous conversation context"
