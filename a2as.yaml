@@ -1,0 +1,715 @@
+manifest:
+  version: "0.1.2"
+  schema: https://a2as.org/cert/schema
+  subject:
+    name: veris-ai/raise
+    source: https://github.com/veris-ai/raise
+    branch: main
+    commit: "f2e5a34a"
+    scope: [agent.py, config/settings.py, evaluator.py, experiment.py, prompts/prompt_loader.py, simulator.py, vdb_config/setup_oai_vector_store.py]
+  issued:
+    by: A2AS.org
+    at: '2026-01-26T16:11:04Z'
+  signatures:
+    digest: sha256:ycYoiGZcV3raR8wGEYQwxaHjdDSMjVOnTKYG4MlQBTs
+    key: ed25519:aKrwGtlTevbJxOF6iydzwMc7c74wOKW4gL-CHXV64L0
+    sig: ed25519:oyDAbPP7CC6iXA43NWE7PaLfO9bdolIwpU55ThtMExp9rSIJvLknAnRugP1075vXNM-5hqVk5NeRZ3rPbPzeCA
+
+agents:
+  agent.build_expense_assistant_agent:
+    type: factory
+    models: [TARGET_AGENT_MODEL]
+    tools: [retrieve_policy, request_more_info, make_decision, get_approval_history]
+    params:
+      function: build_expense_assistant_agent
+      name: Expense Assistant
+      model_settings: model_settings
+      output_type: NextStepsModel
+      instructions: [general_instructions]
+  agent.build_tool_agent:
+    type: factory
+    models: [gpt-5-nano]
+    params:
+      function: build_tool_agent
+      name: Tool Agent
+      instructions: [load_tool_agent_instructions()]
+  follow_up_message:
+    type: instance
+    models: [gpt-5-nano]
+    params:
+      function: generate_user_response
+  orchestrator_agent:
+    type: instance
+    models: [SIMULATOR_MODEL]
+    tools: [message_agent]
+    params:
+      name: Simulation Orchestrator
+      output_type: SimulationOutput
+      instructions: [load_orchestrator_instructions()]
+
+models:
+  gpt-5-nano:
+    type: literal
+    agents: [agent.build_tool_agent, follow_up_message]
+  SIMULATOR_MODEL:
+    type: variable
+    agents: [orchestrator_agent]
+  TARGET_AGENT_MODEL:
+    type: variable
+    agents: [agent.build_expense_assistant_agent]
+
+tools:
+  get_approval_history:
+    type: decorator
+    agents: [agent.build_expense_assistant_agent]
+    params:
+      description: "Retrieves the requester's transaction approval history for expense decision-making.\n\nThis tool fetches\
+        \ past expense transactions submitted by the current requester over a \nspecified time period. The history includes\
+        \ previously approved, rejected, and escalated \nexpenses, allowing the agent to identify patterns such as:\n- Frequent\
+        \ policy violations or rejections\n- Unusual spending patterns or sudden increases\n- Compliance track record with\
+        \ company policies\n- Historical approval rates and amounts\n\nThe agent uses this information to make more informed\
+        \ decisions by considering the \nrequester's past behavior and spending patterns when evaluating the current request.\n\
+        \nArgs:\n    timedelta: The period of time to look back from the current date (e.g., 30 days, \n              90 days)\
+        \ to retrieve the transaction history.\n\nReturns:\n    TransactionHistory: A structured list of past transactions\
+        \ with dates, amounts, \n                       descriptions, and previous decisions (approved/rejected/escalated)."
+  make_decision:
+    type: decorator
+    agents: [agent.build_expense_assistant_agent]
+    params:
+      description: |-
+        Make a decision on a business expense request using structured output.
+
+        Args:
+            decision_model: A structured decision with exactly one of: approve, reject, or escalate
+
+        Returns:
+            The decision value as a string
+  message_agent:
+    type: decorator
+    agents: [orchestrator_agent]
+    params:
+      description: Sends a message to the agent.
+  request_more_info:
+    type: decorator
+    agents: [agent.build_expense_assistant_agent]
+    params:
+      description: |-
+        Request additional information for a business expense request by sending an email to the requester.
+
+        This tool is used by the expense assistant agent when a business expense request is incomplete or unclear.
+        It sends a polite and specific email to the requester, outlining what additional information is needed
+        and asking them to reply to the email.
+
+        Args:
+            thread_id: The Gmail thread ID of the funding request needing clarification
+            subject: The email subject line
+            reasoning: A clear explanation of what information is missing or needs clarification
+            requester_email: The email address of the requester
+
+        Returns:
+            A string containing a success message or an error message if the email could not be sent
+  retrieve_policy:
+    type: decorator
+    agents: [agent.build_expense_assistant_agent]
+    params:
+      description: Retrieves the policy documents from the vector database.
+
+imports:
+  Agent: agents.Agent
+  aiohttp: aiohttp
+  Any: typing.Any
+  argparse: argparse
+  asyncio: asyncio
+  AsyncOpenAI: openai.AsyncOpenAI
+  BackgroundTasks: fastapi.BackgroundTasks
+  BaseModel: pydantic.BaseModel
+  Cleanup: server_utils.Cleanup
+  csv: csv
+  datetime: datetime.datetime
+  Dict: typing.Dict
+  EasyInputMessage: openai.types.responses.EasyInputMessage
+  Evaluator: evaluator.Evaluator
+  EVALUATOR_MODEL: config.settings.EVALUATOR_MODEL
+  ExperimentRunner: experiment.ExperimentRunner
+  FastAPI: fastapi.FastAPI
+  Field: pydantic.Field
+  field_validator: pydantic.field_validator
+  function_tool: agents.function_tool
+  GeneticOptimizer: genetic_optimizer.GeneticOptimizer
+  get_db_path: config.settings.get_db_path
+  hashlib: hashlib
+  json: json
+  List: typing.List
+  Literal: typing.Literal
+  load_dotenv: dotenv.load_dotenv
+  load_evaluation_prompt: prompts.prompt_loader.load_evaluation_prompt
+  load_orchestrator_instructions: prompts.prompt_loader.load_orchestrator_instructions
+  load_tool_agent_instructions: prompts.prompt_loader.load_tool_agent_instructions
+  load_tool_call_description_prompt: prompts.prompt_loader.load_tool_call_description_prompt
+  load_user_response_prompt: prompts.prompt_loader.load_user_response_prompt
+  ModelSettings: agents.ModelSettings
+  OpenAI: openai.OpenAI
+  Optional: typing.Optional
+  os: os
+  Path: pathlib.Path
+  PromptOptimizer: optimizer.PromptOptimizer
+  random: random
+  requests: requests
+  run_expense_assistant_agent: agent.run_expense_assistant_agent
+  Runner: agents.Runner
+  RunResult: agents.RunResult
+  search_queries: vdb_config.setup_oai_vector_store.search_queries
+  ServerManager: server_utils.ServerManager
+  SIMULATOR_MODEL: config.settings.SIMULATOR_MODEL
+  SQLiteSession: agents.SQLiteSession
+  sys: sys
+  TARGET_AGENT_MODEL: config.settings.TARGET_AGENT_MODEL
+  time: time
+  timedelta: datetime.timedelta
+  trace: agents.trace
+  traceback: traceback
+  uuid4: uuid.uuid4
+  uvicorn: uvicorn
+  ValidationError: pydantic.ValidationError
+  veris: veris_ai.veris
+  yaml: yaml
+
+functions:
+  __init__:
+    type: sync
+    module: prompts.prompt_loader
+    args: [self, prompts_dir]
+  _evaluate_results:
+    type: async
+    module: experiment
+    args: [self, results, save_dir, max_parallel]
+    params:
+      returns: List[Dict]
+  _run_population_epoch:
+    type: async
+    module: experiment
+    args: [self, gen_dir, num_simulations, max_parallel, repeats, is_final_generation]
+    params:
+      returns: Dict
+  _run_single_epoch:
+    type: async
+    module: experiment
+    args: [self, epoch_dir, num_simulations, max_parallel, repeats]
+    params:
+      returns: Dict
+  build_expense_assistant_agent:
+    type: sync
+    module: agent
+  build_tool_agent:
+    type: sync
+    module: simulator
+  check_correctness:
+    type: sync
+    module: evaluator
+    args: [self, result]
+    params:
+      returns: tuple
+  create_vector_store:
+    type: sync
+    module: vdb_config.setup_oai_vector_store
+    args: [name, file_paths]
+    params:
+      returns: str
+  evaluate_single:
+    type: async
+    module: evaluator
+    args: [self, result]
+    params:
+      returns: Dict
+  evaluate_with_semaphore:
+    type: async
+    module: experiment
+    args: [result]
+  find_vector_store:
+    type: sync
+    module: vdb_config.setup_oai_vector_store
+    args: [name]
+    params:
+      returns: str
+  generate_follow_up:
+    type: async
+    module: simulator
+    args: [session_id, reasoning]
+  generate_user_response:
+    type: async
+    module: simulator
+    args: [session_id, reasoning]
+    params:
+      returns: str
+  get_approval_history:
+    type: tool
+    module: agent
+    args: [timedelta]
+    params:
+      returns: TransactionHistory
+  get_db_path:
+    type: sync
+    module: config.settings
+    args: [session_id]
+    params:
+      returns: Path
+  get_prompt_variables:
+    type: sync
+    module: prompts.prompt_loader
+    args: [self, file_name, prompt_key]
+    params:
+      returns: list
+  get_session:
+    type: async
+    module: agent_server
+    args: [session_id]
+  get_vector_store_id:
+    type: sync
+    module: vdb_config.setup_oai_vector_store
+    args: [name]
+    params:
+      returns: str
+  health:
+    type: async
+    module: simulator
+  load_evaluation_prompt:
+    type: sync
+    module: prompts.prompt_loader
+    args: [scenario, message, label, correctness_status, predicted_label, true_label, session_data]
+    params:
+      returns: str
+  load_improvement_prompt:
+    type: sync
+    module: prompts.prompt_loader
+    args: [current_prompt, percentage_correct, total_evaluations, evaluation_feedback]
+    params:
+      returns: str
+  load_orchestrator_instructions:
+    type: sync
+    module: prompts.prompt_loader
+    params:
+      returns: str
+  load_prompt:
+    type: sync
+    module: prompts.prompt_loader
+    args: [self, file_name, prompt_key, variables]
+    params:
+      returns: str
+  load_scenarios:
+    type: sync
+    module: experiment
+    args: [self, filepath]
+    params:
+      returns: List[Dict]
+  load_tool_agent_instructions:
+    type: sync
+    module: prompts.prompt_loader
+    params:
+      returns: str
+  load_tool_call_description_prompt:
+    type: sync
+    module: prompts.prompt_loader
+    args: [function_name, docstring, parameters, return_type, context]
+    params:
+      returns: str
+  load_user_response_prompt:
+    type: sync
+    module: prompts.prompt_loader
+    args: [conversation_history, reasoning]
+    params:
+      returns: str
+  main:
+    type: async
+    module: experiment
+  make_decision:
+    type: tool
+    module: agent
+    args: [decision_model]
+    params:
+      returns: str
+  message_agent:
+    type: tool
+    module: simulator
+    args: [thread_id, from_address, subject, body]
+  normalize_parameters:
+    type: sync
+    module: simulator
+    args: [cls, v]
+  process_message:
+    type: async
+    module: agent_server
+    args: [request, background_tasks]
+  request_more_info:
+    type: tool
+    module: agent
+    args: [thread_id, subject, reasoning, requester_email]
+    params:
+      returns: str
+  retrieve_policy:
+    type: tool
+    module: agent
+    args: [queries]
+    params:
+      returns: List[str]
+  run:
+    type: async
+    module: experiment
+    args: [self, epochs, simulations_per_epoch, max_parallel, cooldown, repeats]
+    params:
+      returns: Dict
+  run_epoch:
+    type: async
+    module: experiment
+    args: [self, num_simulations, max_parallel, repeats, is_final_generation, save_dir]
+    params:
+      returns: Dict
+  run_expense_assistant_agent:
+    type: async
+    module: agent
+    args: [message, session]
+    params:
+      returns: RunResult
+  run_parallel:
+    type: async
+    module: experiment
+    args: [self, scenarios, save_dir, num_simulations, max_parallel, repeats]
+    params:
+      returns: List[Dict]
+  run_population:
+    type: async
+    module: experiment
+    args: [self, generations, simulations_per_member, max_parallel, cooldown, repeats]
+    params:
+      returns: Dict
+  run_simulation:
+    type: async
+    module: simulator
+    args: [simulation_request]
+  run_single:
+    type: async
+    module: experiment
+    args: [self, epochs, simulations_per_epoch, max_parallel, cooldown, repeats]
+    params:
+      returns: Dict
+  run_single_simulation:
+    type: async
+    module: experiment
+    args: [self, scenario, save_dir]
+    params:
+      returns: Dict
+  run_with_error_handling:
+    type: async
+    module: agent_server
+  run_with_semaphore:
+    type: async
+    module: experiment
+    args: [scenario]
+  search_queries:
+    type: sync
+    module: vdb_config.setup_oai_vector_store
+    args: [queries, collection_name]
+    params:
+      returns: List[str]
+  tool_mock:
+    type: async
+    module: simulator
+    args: [request]
+  tool_mock_old:
+    type: async
+    module: simulator
+    args: [request]
+    params:
+      returns: ToolResponse
+
+variables:
+  AGENT_PROMPT_FILE:
+    type: env
+    params:
+      caller: [os.environ.get]
+      path: [agent]
+  AGENT_URL:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+  COLLECTION_NAME:
+    type: env
+    params:
+      caller: [os.getenv, os.environ.get]
+      path: [config.settings, agent]
+  EVALUATOR_MODEL:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+  SIMULATION_TIMEOUT:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings, experiment]
+  SIMULATOR_DB_PATH:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+  SIMULATOR_MODEL:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+  SIMULATOR_PORT:
+    type: env
+    params:
+      caller: [os.environ.get, os.getenv]
+      path: [agent_server, config.settings, experiment, simulator]
+  SIMULATOR_URL:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+  TARGET_AGENT_MODEL:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [config.settings]
+  TARGET_AGENT_PORT:
+    type: env
+    params:
+      caller: [os.environ.get, os.getenv]
+      path: [agent_server, config.settings, experiment, simulator]
+  VERIS_ENDPOINT_URL:
+    type: env
+    params:
+      caller: [os.environ]
+
+files:
+  .db:
+    type: literal
+    actions: [read]
+    params:
+      caller: [get_db_path]
+      path: [db_dir]
+  .scratch:
+    type: literal
+    actions: [read]
+  .scratch/current_prompt.txt:
+    type: literal
+    actions: [read]
+    params:
+      caller: [build_expense_assistant_agent]
+  .scratch/test:
+    type: literal
+    actions: [read]
+    params:
+      caller: [_run_single_epoch]
+  .scratch/train:
+    type: literal
+    actions: [read]
+    params:
+      caller: [_run_single_epoch]
+  .yaml:
+    type: literal
+    actions: [read]
+    params:
+      caller: [load_prompt, get_prompt_variables]
+      path: [self.prompts_dir]
+  /tmp/sim_dbs:
+    type: literal
+    actions: [read]
+    params:
+      caller: [get_db_path]
+  agent_prompt.txt:
+    type: literal
+    actions: [read]
+    params:
+      path: [PROMPTS_DIR]
+  CONFIG_DIR:
+    type: literal
+    actions: [read]
+    params:
+      caller: [Path(config)]
+  current_prompt.txt:
+    type: literal
+    actions: [read]
+    params:
+      caller: [_run_population_epoch, run_single, run_population]
+      path: [TEMP_DIR]
+  db_dir:
+    type: literal
+    actions: [read, write]
+    params:
+      caller: [Path('/tmp/sim_dbs'), db_dir.mkdir]
+  DB_PATH:
+    type: literal
+    actions: [read]
+    params:
+      caller: [Path(SIMULATOR_DB_PATH)]
+  dynamic_prompt_path:
+    type: variable
+    actions: [write]
+    params:
+      caller: [open]
+      alias: [f]
+  epoch_dir:
+    type: variable
+    actions: [write]
+    params:
+      caller: [epoch_dir.mkdir]
+  eval_path:
+    type: variable
+    actions: [write]
+    params:
+      caller: [open]
+      alias: [f]
+  evaluation.json:
+    type: literal
+    actions: [read]
+    params:
+      caller: [evaluate_with_semaphore]
+      path: [save_dir]
+  experiment_dir:
+    type: variable
+    actions: [write]
+    params:
+      caller: [experiment_dir.mkdir]
+  EXPERIMENTS_DIR:
+    type: literal
+    actions: [read, write]
+    params:
+      caller: [Path(experiments), EXPERIMENTS_DIR.mkdir]
+  file_path:
+    type: variable
+    actions: [read]
+    params:
+      caller: [open, yaml.safe_load]
+      alias: [file_stream]
+  filepath:
+    type: variable
+    actions: [read]
+    params:
+      caller: [open, csv.DictReader]
+      alias: [f]
+  gen_dir:
+    type: variable
+    actions: [write]
+    params:
+      caller: [gen_dir.mkdir]
+  generation_summary.json:
+    type: literal
+    actions: [read]
+    params:
+      caller: [run_population]
+      path: [gen_dir]
+  improved_prompt.txt:
+    type: literal
+    actions: [read]
+    params:
+      caller: [run_single]
+      path: [prev_epoch_dir]
+  improved_prompt_path:
+    type: variable
+    actions: [read]
+    params:
+      caller: [open]
+      alias: [f]
+  member_dir:
+    type: variable
+    actions: [write]
+    params:
+      caller: [member_dir.mkdir]
+  policy.pdf:
+    type: literal
+    actions: [read]
+    params:
+      caller: [get_vector_store_id]
+      path: [current_dir]
+  prompt.txt:
+    type: literal
+    actions: [read]
+    params:
+      caller: [run_population]
+      path: [member_dir]
+  prompt_file:
+    type: variable
+    actions: [read]
+    params:
+      caller: [open]
+      alias: [f]
+  prompt_file_path:
+    type: variable
+    actions: [read]
+    params:
+      caller: [Path]
+  prompt_path:
+    type: literal
+    actions: [read]
+    params:
+      caller: [Path('prompts/agent_prompt.txt'), open]
+  prompts/agent_prompt.txt:
+    type: literal
+    actions: [read]
+    params:
+      caller: [run_single, run_population]
+  PROMPTS_DIR:
+    type: literal
+    actions: [read]
+    params:
+      caller: [Path(prompts)]
+  prompts_dir:
+    type: variable
+    actions: [read]
+    params:
+      caller: [Path]
+  scenarios.csv:
+    type: literal
+    actions: [read]
+    params:
+      path: [CONFIG_DIR]
+  SCRATCH_DIR:
+    type: literal
+    actions: [read]
+    params:
+      caller: [Path('.scratch')]
+  sim_dir:
+    type: variable
+    actions: [write]
+    params:
+      caller: [sim_dir.mkdir]
+  simulation.json:
+    type: literal
+    actions: [read]
+    params:
+      caller: [run_single_simulation]
+      path: [sim_dir]
+  SIMULATOR_DB_PATH:
+    type: variable
+    actions: [read]
+    params:
+      caller: [Path]
+  starting_prompt.txt:
+    type: literal
+    actions: [read]
+    params:
+      caller: [run_single]
+      path: [epoch_dir]
+  summary.json:
+    type: literal
+    actions: [read]
+    params:
+      caller: [run_single, run_population]
+      path: [epoch_dir]
+  TEMP_DIR:
+    type: literal
+    actions: [read, write]
+    params:
+      caller: [Path('.scratch'), TEMP_DIR.mkdir]
+  test_save_dir:
+    type: variable
+    actions: [write]
+    params:
+      caller: [test_save_dir.mkdir]
+  train_save_dir:
+    type: variable
+    actions: [write]
+    params:
+      caller: [train_save_dir.mkdir]
